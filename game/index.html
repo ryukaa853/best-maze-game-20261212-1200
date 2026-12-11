@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Deep — The Cartographer's Maze</title>
+<meta name="description" content="An original maze game: chart the dark with your lantern, find the bronze key, open the locked gate and escape through the Sun Door. Every run is timed and counted.">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: radial-gradient(1200px 700px at 50% 30%, #14332a 0%, #07130e 60%, #040a07 100%);
+    color: #f5ecd7;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  }
+  main {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px; padding: 14px;
+  }
+  canvas#game {
+    width: min(1280px, 98vw);
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.65), 0 0 0 2px rgba(255,217,122,0.35);
+    background: #07130c;
+    touch-action: none;
+    cursor: pointer;
+  }
+  footer {
+    max-width: 1280px; text-align: center; font-size: 14px; line-height: 1.55;
+    color: #b9cdbd;
+  }
+  footer strong { color: #ffd97a; }
+  kbd {
+    background: #1c332a; border: 1px solid rgba(255,217,122,0.4);
+    border-bottom-width: 3px; border-radius: 5px; padding: 0 6px;
+    font-family: inherit; font-size: 13px; color: #f5ecd7;
+  }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="game" width="1280" height="720"
+    aria-label="Lantern Deep maze game. Use WASD or arrow keys to move, Shift to dash, F for a flare, E to break a cracked wall, M for the map, P to pause."></canvas>
+  <footer>
+    <strong>🏮 Lantern Deep</strong> — find the bronze key, open the locked gate,
+    escape through the ☀ Sun Door. Your map fills as you explore; every run is
+    timed and counted.<br>
+    <kbd>WASD</kbd>/<kbd>←↑↓→</kbd> move · <kbd>Shift</kbd> dash · <kbd>F</kbd> flare ·
+    <kbd>E</kbd> break cracked wall · click a lit corridor to walk there ·
+    <kbd>M</kbd> map · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>N</kbd> sound
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
